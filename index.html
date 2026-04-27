@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Out Loud — Voci care merită să fie auzite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FDF9F4;
+    --parchment: #F0EAE0;
+    --tan: #E8DDD0;
+    --warm-brown: #8B6B4A;
+    --deep-brown: #4A3728;
+    --text-dark: #2E2118;
+    --text-mid: #6B5040;
+    --text-light: #9E8070;
+    --terracotta: #C4704A;
+    --rust: #A85A38;
+    --sage: #7A8B6E;
+    --dusty-rose: #C98B7D;
+    --gold: #B8914A;
+    --border: rgba(139, 107, 74, 0.15);
+    --border-strong: rgba(139, 107, 74, 0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--text-dark);
+    font-family: 'Lora', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.75;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250, 247, 242, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--deep-brown);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .nav-logo span {
+    color: var(--terracotta);
+    font-style: italic;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--text-mid);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--terracotta); }
+
+  .nav-cta {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--warm-white);
+    background: var(--terracotta);
+    padding: 0.45rem 1.2rem;
+    border-radius: 2rem;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: background 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--rust); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    padding: 5rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, rgba(196, 112, 74, 0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '"';
+    position: absolute;
+    top: 3rem;
+    right: 4rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 18rem;
+    color: rgba(139, 107, 74, 0.06);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    background: rgba(196, 112, 74, 0.1);
+    padding: 0.3rem 0.9rem;
+    border-radius: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--deep-brown);
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+
+  .hero-desc {
+    font-size: 1.15rem;
+    color: var(--text-mid);
+    max-width: 560px;
+    line-height: 1.85;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--warm-white);
+    background: var(--deep-brown);
+    padding: 0.75rem 2rem;
+    border-radius: 2rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--terracotta); transform: translateY(-1px); }
+
+  .btn-secondary {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--text-mid);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: color 0.2s;
+  }
+
+  .btn-secondary:hover { color: var(--terracotta); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .hero-scroll span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-light);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--text-light), transparent);
+    animation: scrollDown 1.8s ease-in-out infinite;
+  }
+
+  @keyframes scrollDown {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* ─── SECTION SHARED ─── */
+  section { padding: 5rem 2rem; }
+
+  .section-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    color: var(--deep-brown);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    margin: 0;
+  }
+
+  /* ─── ABOUT SECTION ─── */
+  .about {
+    background: var(--warm-white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 768px) {
+    .about { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+
+  .about-text .section-title { margin-bottom: 1.5rem; }
+
+  .about-text p {
+    color: var(--text-mid);
+    font-size: 1rem;
+    margin-bottom: 1.25rem;
+    line-height: 1.9;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-card {
+    background: var(--parchment);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem;
+    position: relative;
+  }
+
+  .about-card::before {
+    content: '❝';
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: var(--terracotta);
+    opacity: 0.4;
+    position: absolute;
+    top: 1.5rem;
+    left: 2rem;
+    line-height: 1;
+  }
+
+  .about-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--deep-brown);
+    line-height: 1.8;
+    padding-top: 1.5rem;
+  }
+
+  .about-author {
+    margin-top: 1.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    color: var(--text-light);
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── STORY SECTION ─── */
+  .story-section {
+    background: var(--deep-brown);
+    color: var(--warm-white);
+    padding: 5rem 2rem;
+  }
+
+  .story-inner {
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .story-section .section-label { color: var(--dusty-rose); }
+
+  .story-section .section-title {
+    color: var(--warm-white);
+    margin-bottom: 2rem;
+  }
+
+  .story-section p {
+    color: rgba(250, 247, 242, 0.78);
+    font-size: 1.05rem;
+    line-height: 1.95;
+    margin-bottom: 1.25rem;
+  }
+
+  .story-section p strong {
+    color: var(--warm-white);
+    font-weight: 500;
+  }
+
+  /* ─── TEXTS GRID ─── */
+  .texts-section {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .texts-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+  }
+
+  .texts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .text-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .text-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--terracotta), var(--dusty-rose));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .text-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(74, 55, 40, 0.1);
+    border-color: var(--border-strong);
+  }
+
+  .text-card:hover::before { opacity: 1; }
+
+  .text-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .text-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    background: rgba(196, 112, 74, 0.1);
+    padding: 0.2rem 0.7rem;
+    border-radius: 2rem;
+  }
+
+  .text-date {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    color: var(--text-light);
+  }
+
+  .text-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--deep-brown);
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  .text-card p {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    line-height: 1.75;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .text-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .text-author {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    color: var(--text-light);
+    font-style: italic;
+  }
+
+  .text-stats {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .stat {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    color: var(--text-light);
+  }
+
+  /* Featured text card */
+  .text-card.featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+    background: var(--parchment);
+  }
+
+  @media (max-width: 640px) {
+    .text-card.featured { grid-template-columns: 1fr; }
+    .texts-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  }
+
+  .featured-badge {
+    display: inline-block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(184, 145, 74, 0.1);
+    padding: 0.2rem 0.7rem;
+    border-radius: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .featured-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--deep-brown);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .featured-excerpt {
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    line-height: 1.85;
+    display: -webkit-box;
+    -webkit-line-clamp: 6;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* ─── SINGLE POST PAGE ─── */
+  .post-hero {
+    background: var(--warm-white);
+    padding: 4rem 2rem 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .post-hero-inner {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .post-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .post-nav:hover { color: var(--terracotta); }
+
+  .post-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    font-weight: 700;
+    color: var(--deep-brown);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin: 1rem 0 1.5rem;
+  }
+
+  .post-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .post-author-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    color: var(--text-mid);
+  }
+
+  .author-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--terracotta);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+
+  .post-content {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 3.5rem 2rem;
+  }
+
+  .post-content p {
+    font-size: 1.05rem;
+    line-height: 1.95;
+    color: var(--text-dark);
+    margin-bottom: 1.75rem;
+  }
+
+  .post-content p:first-child::first-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 4.2rem;
+    font-weight: 700;
+    color: var(--terracotta);
+    float: left;
+    line-height: 0.75;
+    margin: 0.15em 0.1em 0 0;
+  }
+
+  .post-content hr {
+    border: none;
+    text-align: center;
+    margin: 2.5rem 0;
+    color: var(--text-light);
+    font-size: 1.2rem;
+    letter-spacing: 0.5em;
+  }
+
+  .post-content hr::after {
+    content: '⸻';
+    color: var(--tan);
+  }
+
+  /* ─── COMMENTS & LIKES ─── */
+  .post-actions {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 2rem 3rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .like-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    background: var(--parchment);
+    border: 1px solid var(--border);
+    border-radius: 2rem;
+    padding: 0.5rem 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .like-btn:hover, .like-btn.liked {
+    background: rgba(196, 112, 74, 0.1);
+    border-color: rgba(196, 112, 74, 0.3);
+    color: var(--terracotta);
+  }
+
+  .like-heart { font-size: 1rem; }
+
+  .share-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    color: var(--text-light);
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: color 0.2s;
+  }
+
+  .share-btn:hover { color: var(--terracotta); }
+
+  .comments-section {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+  }
+
+  .comments-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--deep-brown);
+    margin-bottom: 2rem;
+  }
+
+  .comment-form {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .comment-form textarea {
+    width: 100%;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    font-family: 'Lora', serif;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    resize: vertical;
+    min-height: 100px;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .comment-form textarea:focus { border-color: var(--terracotta); }
+
+  .comment-form-row {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+    align-items: flex-start;
+  }
+
+  .comment-form input[type="text"] {
+    flex: 1;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.6rem 0.85rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .comment-form input:focus { border-color: var(--terracotta); }
+
+  .comment-form .anon-label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    color: var(--text-mid);
+    cursor: pointer;
+    white-space: nowrap;
+    padding-top: 0.6rem;
+  }
+
+  .submit-comment {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: white;
+    background: var(--terracotta);
+    border: none;
+    border-radius: 2rem;
+    padding: 0.6rem 1.5rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+
+  .submit-comment:hover { background: var(--rust); }
+
+  .comment {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .comment-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--parchment);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    color: var(--text-mid);
+    flex-shrink: 0;
+  }
+
+  .comment-body {
+    flex: 1;
+  }
+
+  .comment-name {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-mid);
+    margin-bottom: 0.35rem;
+  }
+
+  .comment-text {
+    font-size: 0.92rem;
+    color: var(--text-dark);
+    line-height: 1.75;
+  }
+
+  .comment-time {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    color: var(--text-light);
+    margin-top: 0.35rem;
+  }
+
+  /* ─── SUBMIT SECTION ─── */
+  .submit-section {
+    background: var(--parchment);
+    padding: 5rem 2rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .submit-inner {
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .submit-inner .section-title { margin-bottom: 1.25rem; }
+
+  .submit-inner p {
+    color: var(--text-mid);
+    font-size: 1rem;
+    line-height: 1.85;
+    margin-bottom: 2rem;
+  }
+
+  .mail-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--terracotta);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(196, 112, 74, 0.3);
+    padding-bottom: 0.1rem;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .mail-link:hover {
+    color: var(--rust);
+    border-color: var(--rust);
+  }
+
+  .submit-details {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .submit-chip {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    color: var(--text-mid);
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 2rem;
+    padding: 0.35rem 0.9rem;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--deep-brown);
+    color: var(--warm-white);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  footer .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--warm-white);
+    margin-bottom: 0.75rem;
+  }
+
+  footer .logo span { color: var(--dusty-rose); font-style: italic; }
+
+  footer p {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    color: rgba(250, 247, 242, 0.5);
+    margin-top: 0.5rem;
+  }
+
+  footer a {
+    color: rgba(250, 247, 242, 0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  footer a:hover { color: var(--dusty-rose); }
+
+  /* ─── PAGE SYSTEM ─── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-inner > * {
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .hero-tag { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.2s; }
+  .hero-desc { animation-delay: 0.3s; }
+  .hero-actions { animation-delay: 0.4s; }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showPage('home')">Out <span>Loud</span></a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home'); scrollToSection('texte')">Texte</a></li>
+    <li><a href="#" onclick="showPage('home'); scrollToSection('despre')">Despre</a></li>
+    <li><a href="#" onclick="showPage('home'); scrollToSection('povestea')">Povestea</a></li>
+  </ul>
+  <a class="nav-cta" href="mailto:outloud.ro@gmail.com">Trimite un text →</a>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     HOME PAGE
+════════════════════════════════════════════ -->
+<div id="home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="hero-tag">Un spațiu pentru vocea ta</span>
+      <h1>Spune cu voce tare<br>ce ai ținut <em>prea mult</em><br>înăuntru.</h1>
+      <p class="hero-desc">Out Loud e locul unde tinerii scriu fără filtre și fără judecată. Povești, confesiuni, poeme — ale tale sau ale altora ca tine.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#" onclick="scrollToSection('texte')">Citește texte →</a>
+        <a class="btn-secondary" href="mailto:outloud.ro@gmail.com">✉ Trimite ce ai scris</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- DESPRE / ABOUT -->
+  <section id="despre" style="background: var(--warm-white); padding: 5rem 2rem;">
+    <div class="about">
+      <div class="about-text">
+        <p class="section-label">Ce este Out Loud?</p>
+        <h2 class="section-title">Un loc pentru cei care simt prea mult.</h2>
+        <p>Out Loud e locul unde poți spune cu voce tare ceea ce poate nu ai îndrăznit până acum. L-am creat pentru tinerii ca tine — cei care simt prea mult, gândesc prea mult și uneori nu au unde să pună toate astea.</p>
+        <p>Dacă scrisul e modul tău de a respira, ești exact unde trebuie. Trimite-ne ce ai scris — o poveste, un gând, o confesiune, un poem. Anonim sau cu numele tău, în română sau în engleză — tu alegi.</p>
+        <p>Noi îl publicăm, alții îl citesc, și poate cineva se regăsește în cuvintele tale. <strong>Pentru că nimeni nu ar trebui să simtă că vocea lui nu contează.</strong></p>
+      </div>
+      <div class="about-visual">
+        <div class="about-card">
+          <p class="about-quote">„Focul nu e așa cum îl văd oamenii la știri. Nu e spectacol. E o tăcere care roade din interior, o foame metodică — și abia la urmă, lasă lumină."</p>
+          <p class="about-author">— din <em>Cenușa din respirație</em>, de Ignis</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- POVESTEA -->
+  <section id="povestea" class="story-section">
+    <div class="story-inner">
+      <p class="section-label">Povestea Out Loud</p>
+      <h2 class="section-title">De ce există acest loc.</h2>
+      <p>Am 17 ani și mi-a fost mereu greu să mă deschid în fața oamenilor. Scrisul a fost refugiul meu — scriam anonim, sau păstram totul pentru mine, în aplicații pe care nu le vedea nimeni. Nu pentru că nu aveam ce să spun, ci pentru că nu știam dacă cineva ar înțelege.</p>
+      <p>Până când am îndrăznit. Am încărcat pentru prima dată ceva din ce scriam eu într-un spațiu public — și au venit reacții de la tineri pe care nu îi cunoșteam, care spuneau că se regăsesc în cuvintele mele.</p>
+      <p>Atunci am înțeles ceva important: <strong>nu e o chestie doar a mea.</strong> E ceva cu care toată generația noastră se luptă — nevoia de a se exprima, fără să fie judecați. Scrisul m-a ajutat să mă descarc, să mă dezvolt și, într-un fel, să mă vindec. Și dacă a funcționat pentru mine, poate funcționa și pentru tine.</p>
+      <p>Asta e Out Loud. <strong>Un spațiu creat de un adolescent, pentru adolescenți. Fără filtre, fără judecăți — doar voci care merită să fie auzite.</strong></p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TEXTE -->
+  <section id="texte" style="padding: 5rem 2rem;">
+    <div class="texts-section">
+      <div class="texts-header">
+        <div>
+          <p class="section-label">Texte publicate</p>
+          <h2 class="section-title">Voci care au îndrăznit.</h2>
+        </div>
+      </div>
+
+      <div class="texts-grid">
+
+        <!-- FEATURED POST -->
+        <a class="text-card featured" href="#" onclick="showPage('post'); return false;">
+          <div class="featured-text">
+            <span class="featured-badge">✦ Text recomandat</span>
+            <h3>Cenușa din respirație</h3>
+            <p class="featured-excerpt">Mama n-a apucat să-mi vadă ochii. A apucat doar să simtă cum pântecul i se strânge, cum pereții camerei deveneau rugăciuni de jăratic. M-am născut nu într-o casă, ci într-o gură de iad — și prima mea respirație a mirosit a lemn ars și a tot ce părinții mei iubiseră vreodată.</p>
+            <div class="text-card-footer" style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+              <span class="text-author">de Ignis</span>
+              <div class="text-stats">
+                <span class="stat">♡ 0</span>
+                <span class="stat">✎ 0 comentarii</span>
+              </div>
+            </div>
+          </div>
+          <div style="background: var(--tan); border-radius: 12px; height: 260px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative;">
+            <div style="text-align: center; padding: 2rem;">
+              <div style="font-family: 'Playfair Display', serif; font-size: 5rem; color: rgba(74,55,40,0.15); line-height: 1; margin-bottom: 0.5rem;">🔥</div>
+              <p style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.9rem; color: var(--text-mid); line-height: 1.6;">"Iubirea, chiar și cea care ne lasă singuri la urmă, e singurul foc care nu lasă cenușă."</p>
+            </div>
+          </div>
+        </a>
+
+        <!-- PLACEHOLDER CARDS (vor fi înlocuite cu texte reale) -->
+        <div class="text-card" style="opacity: 0.45; cursor: default; pointer-events: none;">
+          <div class="text-card-meta">
+            <span class="text-tag">Poem</span>
+            <span class="text-date">în curând</span>
+          </div>
+          <h3>Urmează mai multe texte</h3>
+          <p>Trimite-ne ce ai scris la outloud.ro@gmail.com și va apărea aici. Anonim sau cu numele tău.</p>
+          <div class="text-card-footer">
+            <span class="text-author">—</span>
+          </div>
+        </div>
+
+        <div class="text-card" style="opacity: 0.45; cursor: default; pointer-events: none;">
+          <div class="text-card-meta">
+            <span class="text-tag">Confesiune</span>
+            <span class="text-date">în curând</span>
+          </div>
+          <h3>Vocea ta ar putea fi aici</h3>
+          <p>Orice scrii — o poveste, un poem, un gând de la 3 dimineața — are locul lui pe Out Loud.</p>
+          <div class="text-card-footer">
+            <span class="text-author">—</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBMIT -->
+  <section class="submit-section" id="trimite">
+    <div class="submit-inner">
+      <p class="section-label">Vrei să fii publicat?</p>
+      <h2 class="section-title">Vocea ta contează.</h2>
+      <p>Trimite-ne ce ai scris — o poveste, un gând de la 3 dimineața, un poem, o confesiune. Nu există un format perfect sau o temă obligatorie. Singura regulă e că e al tău.</p>
+      <a class="mail-link" href="mailto:outloud.ro@gmail.com">✉ outloud.ro@gmail.com</a>
+      <div class="submit-details">
+        <span class="submit-chip">Anonim sau cu numele tău</span>
+        <span class="submit-chip">Română sau engleză</span>
+        <span class="submit-chip">Orice format</span>
+        <span class="submit-chip">Fără judecăți</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="logo">Out <span>Loud</span></div>
+    <p>Un spațiu creat de adolescenți, pentru adolescenți.</p>
+    <p style="margin-top: 1rem;"><a href="mailto:outloud.ro@gmail.com">outloud.ro@gmail.com</a></p>
+    <p style="margin-top: 1.5rem; font-size: 0.75rem;">© 2025 Out Loud — toate textele aparțin autorilor lor</p>
+  </footer>
+
+</div><!-- end #home -->
+
+
+<!-- ═══════════════════════════════════════════
+     SINGLE POST PAGE
+════════════════════════════════════════════ -->
+<div id="post" class="page">
+
+  <div class="post-hero">
+    <div class="post-hero-inner">
+      <a class="post-nav" href="#" onclick="showPage('home'); return false;">← Înapoi la texte</a>
+      <div class="text-card-meta" style="background: none; padding: 0; border: none;">
+        <span class="text-tag">Proză</span>
+        <span class="text-date">Aprilie 2025</span>
+      </div>
+      <h1>Cenușa din respirație</h1>
+      <div class="post-meta-row">
+        <div class="post-author-chip">
+          <div class="author-dot">I</div>
+          <span>de <em>Ignis</em></span>
+        </div>
+        <span class="text-date" style="font-family: 'DM Sans', sans-serif; font-size: 0.8rem; color: var(--text-light);">Timp de citit: ~8 min</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="post-content">
+
+    <p>Mama n-a apucat să-mi vadă ochii. A apucat doar să simtă cum pântecul i se strânge, cum pereții camerei deveneau rugăciuni de jăratic. M-am născut nu într-o casă, ci într-o gură de iad — și prima mea respirație a mirosit a lemn ars și a tot ce părinții mei iubiseră vreodată.</p>
+
+    <p>Focul nu e așa cum îl văd oamenii la știri. Nu e spectacol. E o tăcere care roade din interior, o foame metodică: mănâncă mai întâi amintirile, apoi fotografiile de pe pian, rochia de mireasă înfășurată în mătase, mirosul de lavandă din dulap — și abia la urmă carnea. Focul e răbdător. Asta nu ți-o spune nimeni.</p>
+
+    <p>Mama m-a botezat cu ultima ei suflare, cenușa tapetându-i deja plămânii ca un blestem negru.</p>
+
+    <p>„Îl veți chema Ignis," a șoptit moașei care mă strângea într-o pătură deja pârjolită la margini. „Dați-i focul în nume. Poate așa… poate așa va uita să-l mai poarte în oase."</p>
+
+    <p>Mama s-a înșelat. Numele nu sunt cuști. Sunt ecouri care nu știu să se oprească.</p>
+
+    <hr>
+
+    <p>N-am plâns niciodată la pieptul ei. N-am avut un piept la care să plâng. Am avut un mormânt proaspăt camuflat în grinzi noi de brad, o casă care se prefăcea că nu simte gustul morții sub temelie.</p>
+
+    <p>Au numit-o Aurora. Zorii. O minciună spoită cu var alb și speranțe pe care nimeni nu le rostea cu voce tare.</p>
+
+    <p>Tata mă privea uneori și nu vedea un fiu. Vedea scânteia. Ochii lui alunecau de pe fața mea ca de pe o suprafață fierbinte, prea înfricoșat să privească fix. Îmi atingea umărul rar, de parcă pielea mea ar fi putut să-l ardă. Am crescut într-o casă plină de oameni care râdeau prea tare — de parcă, dacă ar fi tăcut un singur moment, ar fi auzit grinda de sub podea trosnindu-și amintirea mamei.</p>
+
+    <p>Am învățat de mic, cu o precizie pe care nicio școală nu o predă: iubirea e o pedeapsă. Căldura e doar preludiul cenușii.</p>
+
+    <hr>
+
+    <p>Apoi a apărut ea. Verity.</p>
+
+    <p>Nu era frumoasă în felul în care sunt florile — decorativă, indiferentă. Era frumoasă ca o rană care a decis să se vindece singură, împotriva tuturor șanselor. Ne-am întâlnit în biblioteca orașului, un loc care mirosea a hârtie veche și a timp suspendat. Ea citea cu coatele pe masă și cu fruntea ușor aplecată, de parcă ar fi vrut să intre în pagină.</p>
+
+    <p>„De ce tremuri?" m-a întrebat, fără să ridice privirea.<br>
+    „Nu tremur," am mințit, strângându-mi pumnii sub masă. „Aștept."<br>
+    „Ce aștepți?"<br>
+    „Să înceapă focul. Mereu începe."</p>
+
+    <p>Atunci s-a uitat la mine. Ochii ei erau atât de limpezi — nu calmi, ci limpezi, ca apa care lasă să se vadă fundul — că, pentru o secundă, am uitat să caut ieșirile de urgență ale încăperii.</p>
+
+    <p>„Focul a început acum douăzeci de ani," a spus ea, și vocea i-a tremurat doar puțin, cât să știu că nu e indiferență. „Tu nu-l aștepți, Ignis. Tu ești singurul care încă stă în el."</p>
+
+    <hr>
+
+    <p>M-a iubit cu o răbdare pe care nu o meritam și pe care nu știam cum să o primesc. Mi-a arătat că mâinile pot atinge fără să pârjolească. Mi-a demonstrat, într-o seară de iulie când ploaia bătea în fereastră, că apa nu e inamicul focului — e doar un alt mod de a spune: sunt aici.</p>
+
+    <p>Într-o noapte de toamnă, întinși pe iarba rece din spatele casei ei, am îndrăznit să-mi pun capul pe pieptul ei. Îi auzeam inima — regulată, sigură, un metronom al lumii normale din care eu mă simțisem mereu exclus.</p>
+
+    <p>„Verity," am șoptit, „mi-e frică de liniștea asta. Când e prea multă liniște, focul prinde putere."</p>
+
+    <p>Ea m-a strâns atât de tare încât am crezut o clipă că vrea să ne contopim oasele, să facă din noi un singur schelet care nu mai poate arde separat.</p>
+
+    <p>„Dacă arde, ardem împreună. Dar uită-te la stele, Ignis. Ard de miliarde de ani și nu distrug nimic. Ne luminează calea. Nu tot ce arde este foc."</p>
+
+    <p>Universul, însă, e un glumeț care nu știe când să se oprească.</p>
+
+    <hr>
+
+    <p>Boala ei n-a venit cu fum. N-a venit cu flăcări sau cu anunțuri dramatice.</p>
+
+    <p>A venit ca o hoațe tăcută, în vârful picioarelor, într-o dimineață de martie în care totul părea normal. O celulă care a decis, fără niciun motiv pe care medicina să-l poată numi, că nu mai vrea să fie viață.</p>
+
+    <p>În salonul de spital, aerul mirosea a iod și a resemnare. Verity devenea din zi în zi mai mică — nu slăbea, ci se retrăgea, ca lumina dintr-o cameră înainte de seară, lentă și inevitabilă. De parcă moartea o pregătea cu grijă, o șlefuia ca să încapă într-un spațiu mai mic decât viața.</p>
+
+    <p>Într-o noapte în care nu mai venise niciun vizitator și coridorul era tăcut, m-a întrebat cu vocea ei devenită foșnet de frunze uscate:</p>
+
+    <p>„Unde e focul tău acum, Ignis?"</p>
+
+    <p>I-am luat mâna. Era rece — nu ca marmura, ci ca piatra de râu, o răceală veche, înrădăcinată. Mi-a înghețat tot ce aveam încă viu în mine.</p>
+
+    <p>„Nu mai e niciun foc, Verity," am spus, și vocea mi s-a rupt pe undeva în mijloc, acolo unde nu știam că mai pot fi rupt. „E doar frig. Un frig care mă mănâncă dinăuntru."</p>
+
+    <p>A tăcut puțin. Apoi, cu un efort vizibil, și-a ridicat mâna și mi-a atins obrazul.</p>
+
+    <p>„Atunci fă-ți foc din amintirea mea. Nu lăsa să se facă întuneric total. Promite-mi."</p>
+
+    <p>A murit la ora patru dimineața. Fără niciun zgomot. Fără ultimele cuvinte pe care filmele ni le-au promis. Pur și simplu — n-a mai respirat.</p>
+
+    <p>Am rămas lângă patul ei și am așteptat. Am așteptat ca pereții să se prăbușească, ca soarele să explodeze, ca ceva — orice — să fie pe măsura a ceea ce tocmai pierdusem. Am așteptat un dezastru cosmic care să valideze golul din pieptul meu.</p>
+
+    <p>Asistenta a intrat. A tras cearșaful peste fața ei. A stins lumina și a ieșit, trăgând ușa cu grijă să nu facă zgomot.</p>
+
+    <p>Lumea a continuat să existe fără Verity. Oamenii de pe stradă și-au văzut de drumurile lor. Soarele a răsărit la ora lui. Cineva, undeva, râdea.</p>
+
+    <p>Asta m-a durut mai mult decât orice arsură. Nu moartea ei — ci indiferența universului față de ea.</p>
+
+    <hr>
+
+    <p>M-am întors în casa părinților mei. În Aurora.</p>
+
+    <p>Am coborât în pivniță, acolo unde pământul era încă negru de la incendiul de acum două decenii — un negru care nu se spăla, nu se vopsea, rămânea acolo ca o mărturie. M-am lăsat în genunchi și am început să sap cu mâinile goale, fără niciun scop, până când unghiile mi-au sângerat și palmele mi s-au umplut de pământ rece.</p>
+
+    <p>„Unde sunteți?" am strigat în beznă. „Mamă. Verity. Unde e focul care trebuia să salveze ceva?"</p>
+
+    <p>Nimeni n-a răspuns. Bineînțeles că nu.</p>
+
+    <p>Dar în tăcerea aceea — densă, pământoasă, fără ecou — am simțit ceva. Nu o revelație. Nu o voce. Ci o căldură mică, discretă, în mijlocul pieptului. Ca un jar îngropat sub cenușă, uitat acolo de atâta vreme încât ajunsese să pară parte din frig.</p>
+
+    <p>Nu era focul care mistuie case și oameni. Era focul care ține o lumânare aprinsă la căpătâiul cuiva drag. Mic, îndărătnic, refuzând să se stingă.</p>
+
+    <p>Am înțeles atunci — nu brusc, nu ca o iluminare, ci ca atunci când ochii tăi se obișnuiesc cu întunericul și lucrurile încep să capete contur — că toată viața mea fugisem de un incendiu care se stinsese demult. Că purtasem în mine un foc pe care nu eu îl aprinseseam, și totuși eu plăteam prețul căldurii lui.</p>
+
+    <p>Și că pierderea nu e un incendiu. E o iarnă lungă. Dar și iernile se termină. Nu pentru că merităm primăvara — ci pentru că pământul nu poate rămâne înghețat la nesfârșit.</p>
+
+    <hr>
+
+    <p>Acum, când privesc un apus, nu mai văd un oraș care arde.</p>
+
+    <p>Văd un soare care se duce să se odihnească și are încredere că va reveni.</p>
+
+    <p>Nu mai port numele meu ca pe un blestem. Îl port ca pe un avertisment transformat în promisiune — știu ce poate distruge focul, și tocmai de aceea știu ce merită păzit.</p>
+
+    <p>Mama mi-a dat numele Ignis ca să nu port focul în oase. Verity mi-a dat inima ei ca să înțeleg că focul nu e inamicul meu — e materia din care sunt făcut, și depinde doar de mine dacă mistuie sau luminează.</p>
+
+    <p>Sunt un om construit din pierderi. Dar, pentru prima dată în viața mea, nu mi-e frig.</p>
+
+    <p>Și pot să plâng — nu pentru că totul s-a terminat, ci pentru că, în sfârșit, a fost real. Pentru că au existat. Pentru că le-am iubit. Pentru că iubirea, chiar și cea care ne lasă singuri la urmă, e singurul foc care nu lasă cenușă.</p>
+
+    <p style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.1rem; color: var(--terracotta); font-weight: 500;">Lasă lumină.</p>
+
+  </div>
+
+  <!-- LIKE & SHARE -->
+  <div class="post-actions">
+    <button class="like-btn" id="likeBtn" onclick="toggleLike()">
+      <span class="like-heart">♡</span>
+      <span id="likeCount">0</span> aprecieri
+    </button>
+    <button class="share-btn" onclick="sharePost()">
+      ↗ Distribuie
+    </button>
+  </div>
+
+  <!-- COMMENTS -->
+  <div class="comments-section">
+    <h2 class="comments-title">Comentarii</h2>
+
+    <div class="comment-form">
+      <textarea id="commentText" placeholder="Lasă un gând, o reacție, un cuvânt..."></textarea>
+      <div class="comment-form-row">
+        <input type="text" id="commentName" placeholder="Numele tău (opțional)">
+        <label class="anon-label">
+          <input type="checkbox" id="anonCheck" onchange="toggleAnon()"> Anonim
+        </label>
+        <button class="submit-comment" onclick="addComment()">Trimite</button>
+      </div>
+    </div>
+
+    <div id="commentsContainer">
+      <!-- comentariile apar aici -->
+      <p style="font-family: 'DM Sans', sans-serif; font-size: 0.88rem; color: var(--text-light); font-style: italic;">Fii primul care lasă un comentariu.</p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="logo">Out <span>Loud</span></div>
+    <p>Un spațiu creat de adolescenți, pentru adolescenți.</p>
+    <p style="margin-top: 1rem;"><a href="mailto:outloud.ro@gmail.com">outloud.ro@gmail.com</a></p>
+    <p style="margin-top: 1.5rem; font-size: 0.75rem;">© 2025 Out Loud — toate textele aparțin autorilor lor</p>
+  </footer>
+
+</div><!-- end #post -->
+
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function scrollToSection(id) {
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+  }
+
+  // ── LIKE ──
+  let liked = false;
+  let likeCount = 0;
+
+  function toggleLike() {
+    liked = !liked;
+    likeCount += liked ? 1 : -1;
+    const btn = document.getElementById('likeBtn');
+    const count = document.getElementById('likeCount');
+    btn.classList.toggle('liked', liked);
+    btn.querySelector('.like-heart').textContent = liked ? '♥' : '♡';
+    count.textContent = likeCount;
+  }
+
+  // ── SHARE ──
+  function sharePost() {
+    if (navigator.share) {
+      navigator.share({ title: 'Cenușa din respirație — Out Loud', url: window.location.href });
+    } else {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        alert('Link copiat în clipboard!');
+      });
+    }
+  }
+
+  // ── COMMENTS ──
+  let comments = [];
+
+  function toggleAnon() {
+    const nameInput = document.getElementById('commentName');
+    nameInput.disabled = document.getElementById('anonCheck').checked;
+    if (nameInput.disabled) nameInput.value = '';
+  }
+
+  function addComment() {
+    const text = document.getElementById('commentText').value.trim();
+    if (!text) return;
+
+    const isAnon = document.getElementById('anonCheck').checked;
+    const name = isAnon ? 'Anonim' : (document.getElementById('commentName').value.trim() || 'Cititor');
+
+    comments.push({ name, text, time: new Date() });
+    renderComments();
+
+    document.getElementById('commentText').value = '';
+    document.getElementById('commentName').value = '';
+    document.getElementById('anonCheck').checked = false;
+    document.getElementById('commentName').disabled = false;
+  }
+
+  function renderComments() {
+    const container = document.getElementById('commentsContainer');
+    if (!comments.length) {
+      container.innerHTML = '<p style="font-family: \'DM Sans\', sans-serif; font-size: 0.88rem; color: var(--text-light); font-style: italic;">Fii primul care lasă un comentariu.</p>';
+      return;
+    }
+    container.innerHTML = comments.map(c => `
+      <div class="comment">
+        <div class="comment-avatar">${c.name === 'Anonim' ? '?' : c.name.charAt(0).toUpperCase()}</div>
+        <div class="comment-body">
+          <p class="comment-name">${c.name}</p>
+          <p class="comment-text">${c.text.replace(/</g, '&lt;')}</p>
+          <p class="comment-time">${c.time.toLocaleDateString('ro-RO', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+        </div>
+      </div>
+    `).join('');
+  }
+</script>
+
+</body>
+</html>
